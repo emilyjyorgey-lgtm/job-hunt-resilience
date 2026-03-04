@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import InterruptModal from "@/components/InterruptModal";
 import RewardToast from "@/components/RewardToast";
 import TestimonialModal, { type TestimonialData } from "@/components/TestimonialModal";
+import TriageDrawer, { type ParsedJob } from "@/components/TriageDrawer";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -47,28 +48,24 @@ const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 const TESTIMONIALS: TestimonialData[] = [
   {
-    opener: "Hey Em — just a reminder from me:",
     quote: "She excels at translating ambiguous user feedback into an elegant visualized plan.",
-    name: "Josh",
-    company: "SecurityHQ",
+    name: "Josh Resnick",
+    role: "CTO, SecurityHQ",
   },
   {
-    opener: "Em, I was just thinking about you:",
     quote: "She asks provocative, thoughtful questions that push projects in richer, more meaningful directions.",
-    name: "Matt",
-    company: "Modulous",
+    name: "Matt Cross Smith",
+    role: "Product Director, Modulous",
   },
   {
-    opener: "You've got this. Don't forget what I said:",
-    quote: "Emily's ability to efficiently investigate complex problems and translate them into clear and beautiful user experiences is unmatched.",
-    name: "Nick",
-    company: "Modulous",
+    quote: "Her ability to efficiently investigate complex problems and translate them into clear and beautiful user experiences is unmatched.",
+    name: "Nick Black",
+    role: "Senior Product Designer, Modulous",
   },
   {
-    opener: "From someone who watched you build something from nothing:",
     quote: "She is a dedicated, passionate designer who cares deeply about her work and the impact it has on users and society at large.",
-    name: "Coraline",
-    company: "Modulous",
+    name: "Coraline Faurie",
+    role: "CPTO, Modulous",
   },
 ];
 
@@ -202,6 +199,14 @@ export default function Home() {
   const [toast, setToast] = useState<{ message: string; accent: string } | null>(null);
   const [testimonialModal, setTestimonialModal] = useState<TestimonialData | null>(null);
 
+  // Triage
+  const [triageOpen,  setTriageOpen]  = useState(false);
+  const [triageQueue, setTriageQueue] = useState<ParsedJob[]>([]);
+
+  // Testimonial session cap
+  const [hasRejected,                  setHasRejected]                  = useState(false);
+  const [postRejectionTestimonialUsed, setPostRejectionTestimonialUsed] = useState(false);
+
   // Dedup refs
   const lastAppliedMsg    = useRef<string | null>(null);
   const lastNextRoundMsg  = useRef<string | null>(null);
@@ -250,15 +255,24 @@ export default function Home() {
     setJobs((prev) => prev.map((j) => (j.id === jobId ? { ...j, column: to } : j)));
     setOpenMenu(null);
 
+    // Helper: try to show a testimonial (20% chance, session cap post-rejection)
+    function tryTestimonial() {
+      if (hasRejected && postRejectionTestimonialUsed) return;
+      if (Math.random() >= 0.2) return;
+      setTestimonialModal(pickTestimonial());
+      if (hasRejected) setPostRejectionTestimonialUsed(true);
+    }
+
     if (to === "Applied") {
       setToast({ message: pickMessage(APPLIED_MSGS, lastAppliedMsg), accent: "#60A5FA" });
-      if (Math.random() < 0.4) setTestimonialModal(pickTestimonial());
+      tryTestimonial();
     } else if (to === "Next Round") {
       setToast({ message: pickMessage(NEXT_ROUND_MSGS, lastNextRoundMsg), accent: "#F59E0B" });
-      if (Math.random() < 0.4) setTestimonialModal(pickTestimonial());
+      tryTestimonial();
     } else if (to === "To Apply") {
-      if (Math.random() < 0.4) setTestimonialModal(pickTestimonial());
+      tryTestimonial();
     } else if (to === "Rejected") {
+      setHasRejected(true);
       setRejectionCount((prev) => prev + 1);
       const mode = pickRejectionMode(lastRejectionMode);
 

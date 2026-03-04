@@ -5,10 +5,9 @@ import { useState, useEffect, useRef } from "react";
 // ── Types ──────────────────────────────────────────────────────────────────────
 
 export interface TestimonialData {
-  opener: string;
   quote: string;
   name: string;
-  company: string;
+  role: string;
 }
 
 interface Props {
@@ -42,11 +41,11 @@ export default function TestimonialModal({ testimonial, dark, onDismiss }: Props
     exitRef.current = setTimeout(onDismiss, 400);
   }
 
-  const cardBg     = dark ? "#0F1117" : "#FFFFFF";
-  const cardBorder = dark ? "rgba(255,255,255,0.06)" : "#E5E5E3";
-  const quoteColor = dark ? "#D1CFC9" : "#2C2B28";
-  const mutedColor = dark ? "#4B5563" : "#A8A49E";
-  const dimissColor = dark ? "#374151" : "#C4C4C2";
+  const cardBg      = dark ? "#0F1117" : "#FFFFFF";
+  const cardBorder  = dark ? "rgba(255,255,255,0.06)" : "#E5E5E3";
+  const quoteColor  = dark ? "#D1CFC9" : "#2C2B28";
+  const mutedColor  = dark ? "#4B5563" : "#A8A49E";
+  const dismissColor = dark ? "#374151" : "#C4C4C2";
 
   return (
     <div
@@ -59,58 +58,43 @@ export default function TestimonialModal({ testimonial, dark, onDismiss }: Props
         alignItems: "center",
         justifyContent: "center",
         padding: "2rem",
-        backgroundColor: dark ? "rgba(0,0,0,0.65)" : "rgba(0,0,0,0.28)",
-        backdropFilter: "blur(6px)",
-        WebkitBackdropFilter: "blur(6px)" as never,
+        backgroundColor: dark ? "rgba(0,0,0,0.55)" : "rgba(0,0,0,0.22)",
+        backdropFilter: "blur(8px)",
+        WebkitBackdropFilter: "blur(8px)" as never,
         animation: exiting
           ? "fade-in 0.4s ease reverse forwards"
-          : "fade-in 0.35s ease forwards",
+          : "fade-in 0.4s ease forwards",
       }}
     >
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
-          maxWidth: "520px",
+          maxWidth: "480px",
           width: "100%",
           backgroundColor: cardBg,
           border: `1px solid ${cardBorder}`,
           borderRadius: "16px",
-          padding: "2.5rem 2.5rem 2rem",
+          padding: "2.25rem 2.5rem 2rem",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: "1.25rem",
+          gap: "1.125rem",
           boxShadow: dark
-            ? "0 24px 80px rgba(0,0,0,0.6)"
-            : "0 24px 80px rgba(0,0,0,0.10)",
+            ? "0 24px 80px rgba(0,0,0,0.55)"
+            : "0 24px 80px rgba(0,0,0,0.08)",
         }}
       >
         {/* Label */}
         <p
           style={{
             fontFamily: "var(--font-dm-mono), monospace",
-            fontSize: "0.56rem",
+            fontSize: "0.54rem",
             color: mutedColor,
-            letterSpacing: "0.16em",
+            letterSpacing: "0.18em",
             textTransform: "uppercase",
           }}
         >
-          Someone who knows your work
-        </p>
-
-        {/* Opener */}
-        <p
-          style={{
-            fontFamily: "var(--font-dm-mono), monospace",
-            fontSize: "0.78rem",
-            color: "#F59E0B",
-            letterSpacing: "0.01em",
-            lineHeight: 1.55,
-            textAlign: "left",
-            width: "100%",
-          }}
-        >
-          {testimonial.opener}
+          People have said
         </p>
 
         {/* Quote */}
@@ -118,12 +102,11 @@ export default function TestimonialModal({ testimonial, dark, onDismiss }: Props
           style={{
             fontFamily: "var(--font-dm-serif)",
             fontStyle: "italic",
-            fontSize: "1.3rem",
+            fontSize: "1.25rem",
             color: quoteColor,
-            lineHeight: 1.65,
+            lineHeight: 1.7,
             textAlign: "center",
             fontWeight: 400,
-            margin: "0.25rem 0",
           }}
         >
           {testimonial.quote}
@@ -133,13 +116,12 @@ export default function TestimonialModal({ testimonial, dark, onDismiss }: Props
         <p
           style={{
             fontFamily: "var(--font-dm-mono), monospace",
-            fontSize: "0.68rem",
+            fontSize: "0.66rem",
             color: mutedColor,
             letterSpacing: "0.04em",
           }}
         >
-          <span style={{ color: "#F59E0B" }}>✦</span> — {testimonial.name},{" "}
-          {testimonial.company}
+          — {testimonial.name}, {testimonial.role}
         </p>
 
         {/* Dismiss */}
@@ -147,8 +129,8 @@ export default function TestimonialModal({ testimonial, dark, onDismiss }: Props
           onClick={dismiss}
           style={{
             fontFamily: "var(--font-dm-mono), monospace",
-            fontSize: "0.65rem",
-            color: dimissColor,
+            fontSize: "0.63rem",
+            color: dismissColor,
             background: "transparent",
             border: "none",
             letterSpacing: "0.08em",
