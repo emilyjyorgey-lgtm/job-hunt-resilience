@@ -17,8 +17,8 @@ function emojiFor(accent: string): string {
 
 export default function RewardToast({ message, accent, dark, onDismiss }: Props) {
   const [exiting, setExiting] = useState(false);
-  const autoRef = useRef<ReturnType<typeof setTimeout>>();
-  const exitRef = useRef<ReturnType<typeof setTimeout>>();
+  const autoRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const exitRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     autoRef.current = setTimeout(() => {

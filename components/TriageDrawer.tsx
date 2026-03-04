@@ -594,7 +594,7 @@ export default function TriageDrawer({
                       marginBottom: "0.875rem",
                     }}
                   >
-                    {current.description}
+                    {current.description ?? ""}
                   </p>
 
                   {/* Requirements */}
@@ -606,7 +606,7 @@ export default function TriageDrawer({
                       marginBottom: "0.875rem",
                     }}
                   >
-                    {current.requirements.map((req, i) => (
+                    {(current.requirements ?? []).map((req, i) => (
                       <span
                         key={i}
                         style={{
@@ -643,12 +643,12 @@ export default function TriageDrawer({
                         style={{
                           fontFamily: "var(--font-dm-mono), monospace",
                           fontSize: "0.68rem",
-                          color: fitColor(current.fitScore),
+                          color: fitColor(current.fitScore ?? 0),
                           letterSpacing: "0.05em",
                           fontWeight: 500,
                         }}
                       >
-                        Fit {current.fitScore}/5
+                        Fit {current.fitScore ?? "?"}/5
                       </span>
                       <div
                         style={{
@@ -662,8 +662,8 @@ export default function TriageDrawer({
                         <div
                           style={{
                             height: "100%",
-                            width: `${(current.fitScore / 5) * 100}%`,
-                            backgroundColor: fitColor(current.fitScore),
+                            width: `${((current.fitScore ?? 0) / 5) * 100}%`,
+                            backgroundColor: fitColor(current.fitScore ?? 0),
                             borderRadius: 2,
                             transition: "width 0.4s ease",
                           }}
@@ -679,7 +679,7 @@ export default function TriageDrawer({
                         lineHeight: 1.5,
                       }}
                     >
-                      {current.fitReason}
+                      {current.fitReason ?? ""}
                     </p>
                   </div>
                 </div>

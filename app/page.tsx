@@ -247,6 +247,20 @@ export default function Home() {
     setNotes((prev) => ({ ...prev, [jobId]: note }));
   }
 
+  // ── Triage: add parsed job to To Apply column ──────────────────────────────
+  function handleAddFromTriage(job: ParsedJob) {
+    setJobs((prev) => [
+      ...prev,
+      {
+        id: crypto.randomUUID(),
+        company: job.company,
+        title: job.title,
+        column: "To Apply" as Column,
+        createdAt: Date.now(),
+      },
+    ]);
+  }
+
   // ── Move a card ───────────────────────────────────────────────────────────
   async function moveCard(jobId: string, to: Column) {
     const job = jobs.find((j) => j.id === jobId);
@@ -442,9 +456,29 @@ export default function Home() {
                   <span style={{ fontFamily: "system-ui,-apple-system,sans-serif", fontSize: "0.68rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.07em", color: T.colHeader }}>
                     {col.id}
                   </span>
-                  <span style={{ marginLeft: "auto", fontFamily: "system-ui,-apple-system,sans-serif", fontSize: "0.68rem", color: T.textMuted }}>
-                    {colJobs.length}
-                  </span>
+                  <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "0.625rem" }}>
+                    {col.id === "To Apply" && (
+                      <button
+                        onClick={() => setTriageOpen(true)}
+                        style={{
+                          background: "transparent",
+                          border: "none",
+                          fontFamily: "var(--font-dm-mono), monospace",
+                          fontSize: "0.62rem",
+                          color: "#F59E0B",
+                          letterSpacing: "0.04em",
+                          cursor: "pointer",
+                          padding: 0,
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        ✦ New opportunities ({triageQueue.length})
+                      </button>
+                    )}
+                    <span style={{ fontFamily: "system-ui,-apple-system,sans-serif", fontSize: "0.68rem", color: T.textMuted }}>
+                      {colJobs.length}
+                    </span>
+                  </div>
                 </div>
 
                 {/* ── Strengths card ── */}
@@ -616,6 +650,15 @@ export default function Home() {
           onDismiss={() => setTestimonialModal(null)}
         />
       )}
+
+      <TriageDrawer
+        open={triageOpen}
+        queue={triageQueue}
+        dark={dark}
+        onQueueChange={setTriageQueue}
+        onAddToBoard={handleAddFromTriage}
+        onClose={() => setTriageOpen(false)}
+      />
     </div>
   );
 }

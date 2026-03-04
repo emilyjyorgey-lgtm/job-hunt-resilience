@@ -20,8 +20,8 @@ interface Props {
 
 export default function TestimonialModal({ testimonial, dark, onDismiss }: Props) {
   const [exiting, setExiting] = useState(false);
-  const autoRef = useRef<ReturnType<typeof setTimeout>>();
-  const exitRef = useRef<ReturnType<typeof setTimeout>>();
+  const autoRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const exitRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     autoRef.current = setTimeout(() => {
